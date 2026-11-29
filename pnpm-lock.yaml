@@ -30,8 +30,8 @@ importers:
         specifier: ^2.31.0
         version: 2.31.0
       '@x402/core':
-        specifier: ^2.30.0
-        version: 2.30.0
+        specifier: ^2.32.0
+        version: 2.32.0
       '@x402/evm':
         specifier: ^2.31.0
         version: 2.31.0(typescript@7.0.2)
@@ -104,8 +104,8 @@ importers:
         specifier: ^2.31.0
         version: 2.31.0
       '@x402/core':
-        specifier: ^2.30.0
-        version: 2.30.0
+        specifier: ^2.32.0
+        version: 2.32.0
       '@x402/evm':
         specifier: ^2.31.0
         version: 2.31.0(typescript@7.0.2)
@@ -1444,6 +1444,9 @@ packages:
 
   '@x402/core@2.31.0':
     resolution: {integrity: sha512-7ToCOwHfftfFEERW5Mp6Fc5U1+JrtCLTkbQnEVsBl13IutltP9lWIBYi/J+zy8vQWaLUmACq8A2qywzdt/RRIQ==}
+
+  '@x402/core@2.32.0':
+    resolution: {integrity: sha512-HyS8vbaR3XP79EIATKGMt8eL0Ql46yrfVDrtv1Inmlx4qJl4NU61cJmTh/pSGOCJIeb7ETNhWR/GQ4XsWZcQIA==}
 
   '@x402/evm@2.31.0':
     resolution: {integrity: sha512-CCOqou/7f0/5kKQXlcVvWbiVnFmk/CqaSCs8YkJ2GPzxDYoQD13iKAjo0Uv7y/dVlkkOH0p/eJVxgcrO6aagbw==}
@@ -3524,6 +3527,10 @@ snapshots:
       zod: 4.6.7
 
   '@x402/core@2.31.0':
+    dependencies:
+      zod: 4.6.7
+
+  '@x402/core@2.32.0':
     dependencies:
       zod: 4.6.7
 
