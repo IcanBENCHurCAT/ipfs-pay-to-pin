@@ -1,5 +1,8 @@
 # `ipfs-pay-to-pin-client`
 
+> [!WARNING]
+> **Deprecated:** `ipfs-pay-to-pin-client` and the IPFS Pay-to-Pin Gateway are deprecated and sunsetting. Do not start new integrations; please migrate away from this SDK and service.
+
 TypeScript client library for pinning files to IPFS via the **IPFS Pay-to-Pin Gateway** using standard **x402 HTTP micropayments** across **Base L2, Solana, Algorand, and Ethereum L1**.
 
 - **Merchant Dashboard**: [GoPlausible Merchant Catalog](https://facilitator.goplausible.xyz/dashboard/merchants/c4f55ee4a1a2ae08)

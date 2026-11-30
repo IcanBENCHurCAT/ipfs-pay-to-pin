@@ -1,5 +1,8 @@
 # IPFS Pay-to-Pin Python SDK (`ipfs-pay-to-pin-client`)
 
+> [!WARNING]
+> **Deprecated:** `ipfs-pay-to-pin-client` and the IPFS Pay-to-Pin Gateway are deprecated and sunsetting. Do not start new integrations; please migrate away from this SDK and service.
+
 Python client library for pinning files to IPFS via standard HTTP 402 Payment Required microUSDC micropayments across **Base L2, Arbitrum One, Solana, Algorand, and Ethereum L1**.
 
 - **Live Gateway API**: `https://pay-to-pin.duckdns.org`

@@ -257,14 +257,18 @@ const logoUrl = "https://gateway.pinata.cloud/ipfs/QmU9AgYdnWXHYqwsan75kJB8JPudY
 // Health check and Merchant metadata endpoint
 const x402MetadataHandler = (c: Context) => {
     c.header("Cache-Control", "public, max-age=3600, s-maxage=86400");
+    c.header("Deprecation", "true");
     // Trigger retention sweeper asynchronously on crawler/indexer discovery checks
     globalFileQueue.processExpiredPins().catch((err) => {
         console.warn("[Queue Worker Sweep Error on x402 discovery]:", err);
     });
     return c.json({
+        deprecated: true,
+        status: "deprecated",
+        sunset_notice: "This service is deprecated and sunsetting. Do not start new integrations.",
         merchant: {
             name: "IPFS Pay-to-Pin Gateway",
-            description: "Pay-per-request API that pins files to IPFS for 365 days via Algorand microUSDC x402 payments.",
+            description: "[DEPRECATED / SUNSETTING] Pay-per-request API that pins files to IPFS for 365 days via Algorand microUSDC x402 payments. This service is deprecated and winding down; do not start new integrations.",
             icon: logoUrl,
             image: logoUrl,
             iconUrl: logoUrl,
@@ -360,6 +364,8 @@ app.get("/.well-known/agent-card.json", (c) => {
 const agentOnboardingPrompt = `
 # IPFS Pay-to-Pin Gateway — Agent Reference
 
+> DEPRECATION NOTICE: This service is deprecated and sunsetting. Do not start new integrations; existing users should migrate away.
+
 An HTTP API that gates file storage (pinning) on IPFS using standard x402 microUSDC micropayments on Algorand. Each payment provides 365 days of pinning retention.
 
 ## Endpoints
@@ -384,6 +390,7 @@ OpenAPI specification available at \`/openapi.json\`.
 
 app.get("/", (c) => {
     c.header("Vary", "Accept");
+    c.header("Deprecation", "true");
     const accept = c.req.header("accept") ?? "";
     if (accept.toLowerCase().includes("text/html")) {
         const html = `<!DOCTYPE html>
@@ -398,7 +405,10 @@ app.get("/", (c) => {
 </head>
 <body style="font-family: sans-serif; padding: 2rem;">
     <h1>IPFS Pay-to-Pin Gateway</h1>
-    <p>Status: <strong style="color: green;">online</strong></p>
+    <div style="background: #fef3c7; border: 1px solid #d97706; color: #92400e; padding: 1rem; border-radius: 0.375rem; margin-bottom: 1rem;">
+        <strong>Deprecated / Sunsetting:</strong> This service is deprecated and winding down. Do not start new integrations.
+    </div>
+    <p>Status: <strong style="color: #b45309;">deprecated (sunsetting)</strong></p>
     <p>Service: IPFS Pay-to-Pin Gateway (@x402/hono)</p>
     <p>Network: ${networkEnv}</p>
     <p>Escrow: <code>${escrowAddress}</code></p>
