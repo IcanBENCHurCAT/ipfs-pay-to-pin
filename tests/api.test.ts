@@ -269,7 +269,7 @@ describe('API Integration Tests', () => {
         expect(parseCount).toBe(1);
     });
 
-    it('T031: GET / returns HTML landing page with OpenGraph tags when Accept includes text/html', async () => {
+    it('T031: GET / returns HTML landing page with OpenGraph tags and deprecation banner when Accept includes text/html', async () => {
         const res = await app.request('/', {
             headers: {
                 'Accept': 'text/html,application/xhtml+xml'
@@ -278,25 +278,29 @@ describe('API Integration Tests', () => {
         expect(res.status).toBe(200);
         expect(res.headers.get('content-type')).toContain('text/html');
         expect(res.headers.get('vary')).toContain('Accept');
+        expect(res.headers.get('deprecation')).toBe('true');
 
         const html = await res.text();
         expect(html).toContain('<meta property="og:title" content="IPFS Pay-to-Pin Gateway">');
         expect(html).toContain('<meta property="og:description"');
         expect(html).toContain('Status:');
-        expect(html).toContain('online');
+        expect(html).toContain('deprecated (sunsetting)');
+        expect(html).toContain('Deprecated / Sunsetting:');
         expect(html).toContain('Network:');
         expect(html).toContain('Escrow:');
     });
 
-    it('T032: GET / returns agentOnboardingPrompt as text/plain by default and for Accept: text/plain', async () => {
+    it('T032: GET / returns agentOnboardingPrompt with deprecation notice as text/plain by default and for Accept: text/plain', async () => {
         const defaultRes = await app.request('/');
         expect(defaultRes.status).toBe(200);
         expect(defaultRes.headers.get('content-type')).toContain('text/plain');
         expect(defaultRes.headers.get('cache-control')).toBe('public, max-age=3600, s-maxage=86400');
         expect(defaultRes.headers.get('vary')).toContain('Accept');
+        expect(defaultRes.headers.get('deprecation')).toBe('true');
 
         const defaultBody = await defaultRes.text();
         expect(defaultBody).toContain('# IPFS Pay-to-Pin Gateway — Agent Reference');
+        expect(defaultBody).toContain('DEPRECATION NOTICE:');
         expect(defaultBody).toContain('POST /api/v1/pin');
 
         const plainRes = await app.request('/', {
@@ -307,8 +311,28 @@ describe('API Integration Tests', () => {
         expect(plainRes.status).toBe(200);
         expect(plainRes.headers.get('content-type')).toContain('text/plain');
         expect(plainRes.headers.get('cache-control')).toBe('public, max-age=3600, s-maxage=86400');
+        expect(plainRes.headers.get('deprecation')).toBe('true');
 
         const plainBody = await plainRes.text();
         expect(plainBody).toBe(defaultBody);
+    });
+
+    it('T033: GET /.well-known/x402 and /.well-known/x402.json include Deprecation header and sunset metadata', async () => {
+        for (const path of ['/.well-known/x402', '/.well-known/x402.json']) {
+            const res = await app.request(path);
+            expect(res.status).toBe(200);
+            expect(res.headers.get('content-type')).toContain('application/json');
+            expect(res.headers.get('deprecation')).toBe('true');
+
+            const body = await res.json();
+            expect(body.deprecated).toBe(true);
+            expect(body.status).toBe('deprecated');
+            expect(body.sunset_notice).toBe('This service is deprecated and sunsetting. Do not start new integrations.');
+            expect(body.merchant).toBeDefined();
+            expect(body.merchant.name).toBe('IPFS Pay-to-Pin Gateway');
+            expect(body.merchant.description).toContain('DEPRECATED / SUNSETTING');
+            expect(Array.isArray(body.resources)).toBe(true);
+            expect(body.resources.length).toBeGreaterThanOrEqual(2);
+        }
     });
 });

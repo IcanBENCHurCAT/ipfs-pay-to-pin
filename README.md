@@ -1,5 +1,8 @@
 # IPFS Pay-to-Pin Gateway
 
+> [!WARNING]
+> **Deprecated / Sunsetting:** The IPFS Pay-to-Pin Gateway and its TypeScript/Python client SDKs (`ipfs-pay-to-pin-client`) are deprecated and winding down. Do not start new integrations; please migrate away from this service.
+
 An HTTP API that gates file storage (pinning) on IPFS using standard x402 microUSDC micropayments across **Base L2, Solana Mainnet, Algorand Mainnet, and Ethereum L1**. Each payment provides 365 days of pinning retention, with a `/renew` endpoint for annual extensions.
 
 ## Core Features

@@ -1,13 +1,17 @@
 ---
 name: ipfs-pay-to-pin
-title: "IPFS Pay-to-Pin"
-description: "Pay-per-pin IPFS storage for AI agents: upload any file as base64, pay USDC on Solana via x402, and get a 365-day pin with a public gateway URL. No accounts, no API keys, no subscriptions."
+title: "[DEPRECATED] IPFS Pay-to-Pin"
+description: "[DEPRECATED] Pay-per-pin IPFS storage for AI agents: upload any file as base64, pay USDC on Solana via x402, and get a 365-day pin with a public gateway URL. No accounts, no API keys, no subscriptions."
+deprecated: true
 use_case: "Use when an agent needs to store a file on IPFS and fetch it later by CID: build artifacts, datasets, generated media, documents, or any blob worth keeping addressable for up to a year."
 category: storage
 service_url: https://pay-to-pin.duckdns.org
 openapi:
   url: https://pay-to-pin.duckdns.org/openapi.json
 ---
+
+> [!WARNING]
+> **Deprecated / Sunsetting:** This service and skill are deprecated and winding down. Do not start new integrations.
 
 IPFS Pay-to-Pin is a micropayment-gated pinning gateway. POST a JSON payload
 with a base64-encoded file to `/api/v1/pin`; the server answers HTTP 402 with
